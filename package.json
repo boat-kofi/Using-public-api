@@ -1,0 +1,16 @@
+{
+  "name": "using-public-api",
+  "version": "1.0.0",
+  "description": "learning to use public api",
+  "license": "ISC",
+  "author": "Boateng Okyere Kofi",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "axios": "^1.22.0",
+    "express": "^5.3.0"
+  }
+}
