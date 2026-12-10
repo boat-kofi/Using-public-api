@@ -1,0 +1,19 @@
+:root {
+  --primary-color: #8e1523;
+  --secondary-color: #e29b6a;
+  --background-color: #f3b6b6;
+  --text-color: #333333;
+}
+
+.navbar {
+  background-color: var(--background-color) !important;
+
+  & .nav-link {
+    color: var(--text-color) !important;
+  }
+}
+
+body {
+  background-color: var(--background-color);
+  color: var(--text-color) !important;
+}
