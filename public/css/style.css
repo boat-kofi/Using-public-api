@@ -3,17 +3,63 @@
   --secondary-color: #e29b6a;
   --background-color: #f3b6b6;
   --text-color: #333333;
+  --font-family: "Poppins", sans-serif;
 }
 
+/* navbar */
 .navbar {
   background-color: var(--background-color) !important;
 
   & .nav-link {
     color: var(--text-color) !important;
   }
+
+  & button {
+    border: 0.06rem solid #333333;
+  }
 }
 
+/* Body */
 body {
   background-color: var(--background-color);
   color: var(--text-color) !important;
+  font-family: var(--font-family);
+}
+
+/* Home */
+section {
+  & img {
+    height: 30%;
+  }
+
+  & h1 {
+    span {
+      color: var(--primary-color);
+    }
+  }
+
+  & form {
+    & button {
+      background: var(--primary-color) !important;
+      color: var(--background-color) !important;
+    }
+  }
+}
+
+.fa-magnifying-glass {
+  color: var(--primary-color);
+}
+
+/* Footer */
+footer {
+  background-color: var(--secondary-color);
+
+  & .nav-link:hover {
+    color: var(--primary-color) !important;
+  }
+
+  & .fa-github:hover {
+    color: var(--primary-color) !important;
+    transition: 0.3s;
+  }
 }
