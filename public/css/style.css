@@ -43,11 +43,11 @@ section {
       background: var(--primary-color) !important;
       color: var(--background-color) !important;
     }
-  }
-}
 
-.fa-magnifying-glass {
-  color: var(--primary-color);
+    .search-icon {
+      color: var(--primary-color);
+    }
+  }
 }
 
 /* Footer */
@@ -62,4 +62,24 @@ footer {
     color: var(--primary-color) !important;
     transition: 0.3s;
   }
+}
+
+/* Brewery page body */
+.brewery-card {
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.brewery-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+  border: 0.1rem solid var(--primary-color);
+}
+
+.brewery-card h5 {
+  color: var(--text-color);
+}
+
+.brewery-card:hover h5 {
+  color: var(--primary-color);
 }

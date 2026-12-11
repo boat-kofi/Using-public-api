@@ -1,0 +1,56 @@
+<section class="container py-5 text-center">
+  <div class="row justify-content-center">
+    <!-- Search -->
+    <div class="col-lg-8">
+      <h1 class="display-3 fw-bold">Search Breweries</h1>
+      <form action="/breweries" method="POST" class="mt-4 shadow-lg">
+        <div class="input-group input-group-lg shadow-sm">
+          <input
+            type="search"
+            class="form-control"
+            name="query"
+            placeholder="Search"
+            required
+          />
+
+          <button class="btn" type="submit">
+            <i class="fa-solid fa-magnifying-glass mx-2"></i>Search
+          </button>
+        </div>
+      </form>
+    </div>
+
+    
+    
+    <div class="row g-4">
+    <i class="fa-solid fa-globe"></i>
+    <h1>By country</h1>
+    <% countries.forEach(country => { %>
+
+        <div class="col-md-6 col-lg-4 col-xl-3">
+            <a href="/breweries/<%= country.name %>"
+               class="text-decoration-none">
+
+                <div class="card brewery-card h-100 shadow-sm">
+                    <div class="card-body">
+
+                        <div class="d-flex justify-content-between">
+                            <h5><%= country.name %></h5>
+
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+
+                        <p class="text-muted">
+                            <%= country.count %> breweries
+                        </p>
+
+                    </div>
+                </div>
+
+            </a>
+        </div>
+
+    <% }) %>
+</div>
+  </div>
+</section>
