@@ -23,18 +23,65 @@ app.get("/breweries", async (req, res) => {
 
     breweries.forEach((brewery) => {
       const country = brewery.country;
+      const city = brewery.city;
 
-      if (country) {
-        countryCounts[country] = (countryCounts[country] || 0) + 1;
+      if (!countryCounts[country]) {
+        countryCounts[country] = { count: 0, cities: {} };
+      }
+
+      countryCounts[country].count++;
+
+      if (city) {
+        countryCounts[country].cities[city] =
+          (countryCounts[country].cities[city] || 0) + 1;
       }
     });
 
     const countries = Object.keys(countryCounts).map((country) => ({
       name: country,
-      count: countryCounts[country],
+      count: countryCounts[country].count,
+      cities: countryCounts[country].cities,
     }));
 
     res.render("breweries.ejs", { countries });
+  } catch (error) {
+    console.error(error);
+    res.status(500).send("Server Error");
+  }
+});
+
+// Country results
+app.get("/breweries/:country", async (req, res) => {
+  try {
+    const response = await axios(API_URL + "?by_country=" + req.params.country);
+    const breweries = response.data;
+
+    res.render("country-results.ejs", {
+      breweries,
+      country: req.params.country,
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).send("Server Error");
+  }
+});
+
+// City results
+app.get("/breweries/:country/:city", async (req, res) => {
+  try {
+    const response = await axios(
+      API_URL +
+        "?by_country=" +
+        req.params.country +
+        "&by_city=" +
+        req.params.city,
+    );
+
+    res.render("city-results.ejs", {
+      breweries: response.data,
+      country: req.params.country,
+      city: req.params.city,
+    });
   } catch (error) {
     console.error(error);
     res.status(500).send("Server Error");

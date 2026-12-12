@@ -74,6 +74,7 @@ footer {
   transform: translateY(-5px);
   box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
   border: 0.1rem solid var(--primary-color);
+  background-color: var(--secondary-color);
 }
 
 .brewery-card h5 {
@@ -82,4 +83,10 @@ footer {
 
 .brewery-card:hover h5 {
   color: var(--primary-color);
+}
+
+#breweries {
+  h1 {
+    color: var(--primary-color) !important;
+  }
 }

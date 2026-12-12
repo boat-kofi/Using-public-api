@@ -1,4 +1,4 @@
-<section class="container py-5 text-center">
+<section class="container py-5 text-center" id="breweries">
   <div class="row justify-content-center">
     <!-- Search -->
     <div class="col-lg-8">
@@ -21,10 +21,12 @@
     </div>
 
     
-    
-    <div class="row g-4">
-    <i class="fa-solid fa-globe"></i>
-    <h1>By country</h1>
+    <!-- By Country -->
+  <div class="row g-4">
+    <div class="text-start">
+      
+    <h1><i class="fa-solid fa-globe mx-2"></i>By country</h1>
+    </div>
     <% countries.forEach(country => { %>
 
         <div class="col-md-6 col-lg-4 col-xl-3">
@@ -52,5 +54,45 @@
 
     <% }) %>
 </div>
+
+<!-- By city -->
+  <div class="row g-4">
+    <div class=" text-start
+    ">
+      
+    <h1><i class="fa-solid fa-location-dot mx-2"></i>By city</h1>
+    </div>
+    <% countries.forEach(country => { %>
+   <% Object.entries(country.cities).forEach(([city, count]) => { %>
+
+        <div class="col-md-6 col-lg-4 col-xl-3">
+            <a href="/breweries/<%= country.name %>/<%= city %>"
+               class="text-decoration-none">
+
+                <div class="card brewery-card h-100 shadow-sm">
+                    <div class="card-body">
+
+                        <div class="d-flex justify-content-between">
+                            <h5><%= city %></h5>
+
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+
+                        <p class="text-muted">
+                            <%= count %> breweries
+                        </p>
+
+                    </div>
+                </div>
+
+            </a>
+        </div>
+
+    <% }) %>
+    <% }) %>
+</div>
   </div>
 </section>
+
+  
+</body>
