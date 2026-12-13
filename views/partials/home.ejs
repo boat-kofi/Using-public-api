@@ -14,7 +14,7 @@
         details and location.
       </p>
 
-      <form action="/breweries" method="GET" class="mt-4 shadow-lg">
+      <form action="/breweries" method="POST" class="mt-4 shadow-lg">
         <div class="input-group input-group-lg shadow-sm">
           <span class="input-group-text">
             <i class="fa-solid fa-magnifying-glass search-icon"></i>
@@ -31,15 +31,6 @@
           <button class="btn" type="submit">Search</button>
         </div>
       </form>
-
-      <div class="mt-3">
-        <small class="text-muted">
-          Try:
-          <a href="/breweries?query=dogfish">Dogfish</a>,
-          <a href="/breweries?query=orlando">Orlando</a>,
-          <a href="/breweries?query=seattle">Seattle</a>
-        </small>
-      </div>
     </div>
   </div>
 </section>
