@@ -6,10 +6,11 @@ const PORT = 3000;
 const API_URL = "https://api.openbrewerydb.org/v1/breweries";
 
 app.use(express.static("public"));
+app.use(express.urlencoded({ extended: true }));
 
 // HomePage
 app.get("/", (req, res) => {
-  res.render("home.ejs");
+  res.render("home.ejs", { page: "home" });
 });
 
 // BreweryPage
@@ -43,7 +44,7 @@ app.get("/breweries", async (req, res) => {
       cities: countryCounts[country].cities,
     }));
 
-    res.render("breweries.ejs", { countries });
+    res.render("breweries.ejs", { countries, page: "breweries" });
   } catch (error) {
     console.error(error);
     res.status(500).send("Server Error");
@@ -59,6 +60,7 @@ app.get("/breweries/:country", async (req, res) => {
     res.render("country-results.ejs", {
       breweries,
       country: req.params.country,
+      page: "breweries",
     });
   } catch (error) {
     console.error(error);
@@ -81,11 +83,36 @@ app.get("/breweries/:country/:city", async (req, res) => {
       breweries: response.data,
       country: req.params.country,
       city: req.params.city,
+      page: "breweries",
     });
   } catch (error) {
     console.error(error);
     res.status(500).send("Server Error");
   }
+});
+
+// Search results
+app.post("/breweries", async (req, res) => {
+  const word = req.body.query;
+
+  try {
+    const response = await axios(API_URL + "/search?query=" + word);
+    const breweries = response.data;
+
+    res.render("search-results.ejs", {
+      breweries,
+      country: word,
+      page: "breweries",
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).send("Server error");
+  }
+});
+
+// About page
+app.get("/about", (req, res) => {
+  res.render("about.ejs", { page: "about" });
 });
 
 app.listen(PORT, () => {

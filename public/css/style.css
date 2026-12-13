@@ -1,6 +1,7 @@
 :root {
   --primary-color: #8e1523;
   --secondary-color: #e29b6a;
+  --secondary-color-lighter: #e4a67d;
   --background-color: #f3b6b6;
   --text-color: #333333;
   --font-family: "Poppins", sans-serif;
@@ -10,8 +11,19 @@
 .navbar {
   background-color: var(--background-color) !important;
 
+  & .active-nav {
+    background-color: var(--secondary-color-lighter);
+    color: white !important;
+    border-radius: 8px;
+  }
   & .nav-link {
     color: var(--text-color) !important;
+    transition: all in 0.3s ease;
+
+    &:hover {
+      background-color: var(--secondary-color-lighter);
+      border-radius: 8px;
+    }
   }
 
   & button {
@@ -22,8 +34,8 @@
 /* Body */
 body {
   background-color: var(--background-color);
-  color: var(--text-color) !important;
-  font-family: var(--font-family);
+  color: var(--text-color);
+  font-family: var(--font-family) !important;
 }
 
 /* Home */
@@ -88,5 +100,24 @@ footer {
 #breweries {
   h1 {
     color: var(--primary-color) !important;
+  }
+}
+
+/* Country results */
+.outline {
+  border: 1px solid var(--primary-color);
+  color: var(--primary-color);
+
+  &:hover {
+    background-color: var(--primary-color);
+    color: white;
+  }
+}
+
+.fa-map-location-dot {
+  color: var(--text-color);
+
+  &:hover {
+    color: var(--primary-color);
   }
 }
